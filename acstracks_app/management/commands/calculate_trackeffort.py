@@ -82,15 +82,17 @@ class Command(BaseCommand):
         Fictive Referential Ride:
         - two hours
         - average heart rate = heart rate in the middle of zone 3
-        - half an hour in zone 2
-        - one hour in zone 3
-        - half an hour in zone 4 
+        - an hour and a half in zone 2
+        - half an hour in zone 3
         """
-        fictive_referential_ride_heartrate =  maximum_zone2 + round((maximum_zone3 - maximum_zone2) / 2)
+        fictive_referential_ride_heartrate =  round(
+            (3 * (maximum_zone1 + ((maximum_zone2 - maximum_zone1) / 2)) +
+                (maximum_zone2 + ((maximum_zone3 - maximum_zone2) /2))
+                ) / 4
+                )
         fictive_referenctial_ride = (math.sqrt(
-            (1800 * settings.WEIGHT_ZONE2) +
-            (3600 * settings.WEIGHT_ZONE3) +
-            (1800 * settings.WEIGHT_ZONE4))
+            (5400 * settings.WEIGHT_ZONE2) +
+            (1800 * settings.WEIGHT_ZONE3))
             * float((fictive_referential_ride_heartrate * fictive_referential_ride_heartrate) / 100))
 
         fullfilename = os.path.join(
